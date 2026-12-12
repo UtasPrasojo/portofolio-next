@@ -256,7 +256,9 @@
   object-position: center;
   z-index: 1;
   padding: 12px 0 35px;
-  filter: drop-shadow(0 0 35px rgba(42, 93, 255, 0.42));
+  opacity: 0.88;
+  filter: grayscale(1) contrast(0.76) brightness(0.96)
+    drop-shadow(0 0 28px rgba(42, 93, 255, 0.24));
 }
 .artCorner {
   position: absolute;
@@ -792,8 +794,13 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .heroArtLayer { transition: none; will-change: auto; }
-  .heroScrollLayer { will-change: auto; }
+  .heroArtLayer {
+    transition: none;
+    will-change: auto;
+  }
+  .heroScrollLayer {
+    will-change: auto;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .site * {
@@ -862,8 +869,8 @@
   inset: 8% -8%;
   background: radial-gradient(
     ellipse,
-    rgba(26, 84, 255, 0.65),
-    rgba(15, 56, 209, 0.3) 40%,
+    rgba(26, 84, 255, 0.4),
+    rgba(15, 56, 209, 0.18) 40%,
     transparent 72%
   );
   pointer-events: none;
@@ -917,5 +924,7 @@
   will-change: transform, opacity;
 }
 @media (prefers-reduced-motion: reduce) {
-  .site :global(.v2-reveal-word) { will-change: auto; }
+  .site :global(.v2-reveal-word) {
+    will-change: auto;
+  }
 }

@@ -63,7 +63,11 @@ export default function AboutV2() {
             sizes="(max-width: 760px) 85vw, 40vw"
             priority
           />
-          <span aria-hidden="true">✦</span>
+          <span className={detail.portraitSparkles} aria-hidden="true">
+            <span>✦</span>
+            <span>✦</span>
+            <span>✦</span>
+          </span>
         </ScrollPortrait>
       </section>
       <section className={detail.philosophy} aria-labelledby="craft-heading">

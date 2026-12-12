@@ -98,6 +98,14 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
           const web = validUrl(project.web);
           const repo = validUrl(project.repo);
           const isRepository = web?.includes("github.com/");
+          const primaryLink = web ?? repo;
+          const primaryLabel = web
+            ? isRepository
+              ? "View repository"
+              : web.includes("drive.google.com")
+              ? "View project files"
+              : "Explore project"
+            : "View repository";
           return (
             <motion.article
               className={detail.projectCard}
@@ -108,35 +116,46 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
               whileHover={reducedMotion ? undefined : { y: -6 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className={styles.projectImage}>
-                <Image
-                  src={project.image}
-                  alt={`${project.name} project preview`}
-                  fill
-                  sizes="(max-width: 760px) 86vw, 43vw"
-                />
+              <div className={detail.projectCardTop}>
+                <p className={detail.projectTech} title={project.stack}>
+                  {project.stack}
+                </p>
+                <div className={detail.projectMark}>
+                  <Image
+                    src={project.image}
+                    alt={`${project.name} project preview`}
+                    fill
+                    sizes="72px"
+                  />
+                </div>
               </div>
               <div className={detail.projectContent}>
-                <p className={detail.projectTech}>{project.stack}</p>
                 <h2>{project.name}</h2>
                 <p className={detail.projectText}>{project.desc}</p>
-                <div className={detail.projectLinks}>
-                  {web && (
-                    <a href={web} target="_blank" rel="noreferrer">
-                      {isRepository
-                        ? "View repository"
-                        : web.includes("drive.google.com")
-                        ? "View project files"
-                        : "Visit project"}
-                      <span aria-hidden="true">＋</span>
-                    </a>
-                  )}
-                  {repo && repo !== web && (
-                    <a href={repo} target="_blank" rel="noreferrer">
-                      <FiGithub aria-hidden="true" /> Source code
-                    </a>
-                  )}
-                </div>
+              </div>
+              <div className={detail.projectLinks}>
+                {primaryLink && (
+                  <a
+                    className={detail.projectPrimaryLink}
+                    href={primaryLink}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {primaryLabel} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                {repo && repo !== primaryLink && (
+                  <a
+                    className={detail.projectSourceLink}
+                    href={repo}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Source code for ${project.name}`}
+                    title="Source code"
+                  >
+                    <FiGithub aria-hidden="true" />
+                  </a>
+                )}
               </div>
             </motion.article>
           );
