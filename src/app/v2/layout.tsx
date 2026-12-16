@@ -19,9 +19,6 @@ export default function V2Layout({ children }: { children: ReactNode }) {
         id="contact"
         aria-labelledby="contact-title"
       >
-        <span className={styles.contactStar} aria-hidden="true">
-          ✳
-        </span>
         <p className={styles.eyebrow}>GOOD THINGS BEGIN WITH A CONVERSATION</p>
         <h2 id="contact-title">
           Let’s build something
@@ -34,7 +31,7 @@ export default function V2Layout({ children }: { children: ReactNode }) {
       </section>
       <footer className={styles.footer}>
         <a href="#top" className={styles.footerBrand}>
-          utas prasojo<span aria-hidden="true">✳</span>
+          utas prasojo
         </a>
         <div className={styles.socials}>
           <a

@@ -7,7 +7,7 @@ export default function Navigation() {
   return (
     <header className={styles.header}>
       <Link href="/v2" className={styles.brand} aria-label="Utas Prasojo home">
-        utas<span className={styles.brandStar}>✳</span>
+        utas
         <span className={styles.brandSuffix}>prasojo</span>
       </Link>
       <nav aria-label="Main navigation" className={styles.nav}>

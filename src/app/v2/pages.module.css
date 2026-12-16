@@ -393,15 +393,6 @@
   color: #ffffff;
   white-space: nowrap;
 }
-.archiveStar {
-  position: absolute;
-  right: 9%;
-  top: 65px;
-  font-size: 200px;
-  line-height: 1;
-  color: #ffffff;
-  opacity: 0.12;
-}
 .gallery {
   max-width: 1440px;
   margin: auto;
@@ -761,11 +752,6 @@
   .tool img {
     width: 25px;
     height: 25px;
-  }
-  .archiveStar {
-    font-size: 130px;
-    right: 4%;
-    top: 55px;
   }
   .archiveIntro > span {
     font-size: 10px;

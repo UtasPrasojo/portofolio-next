@@ -255,7 +255,7 @@ const projects = [
     name: "Jenjang for University",
     desc: "Discover Your Potential, Shape Your Future.",
     image: university,
-    web: "https://stg.university.jenjang.appmedia.id/",
+    web: "https://university.jenjang.com/",
     repo: "-",
     stack: "vue, vite, tailwindcss, typescript",
   },
