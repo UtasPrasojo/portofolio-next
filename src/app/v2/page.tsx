@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import bannerImage from "@images/v2/hero/Frame 30.png";
 import apolloImage from "@images/v2/hero/Frame 31.png";
-import HeroArtwork from "./_components/hero-artwork";
+import HeroLens from "./_components/hero-lens";
+import HeroScene from "./_components/hero-scene";
 import RevealCard from "./_components/reveal-card";
 import { artwork } from "./_components/artwork";
 import styles from "./v2.module.css";
@@ -49,41 +50,9 @@ const selectedProjects = [
 export default function PortfolioV2() {
   return (
     <>
-      <section className={styles.hero} id="intro" aria-labelledby="hero-title">
-        <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>
-            <span className={styles.shortLine} /> SOFTWARE ENGINEER & CREATIVE
-            THINKER
-          </p>
-          <p className={styles.greeting}>Hi, my name is</p>
-          <h1 id="hero-title">
-            Utas
-            <br />
-            <em>Prasojo.</em>
-          </h1>
-          <p className={styles.heroDescription}>
-            A little imagination.
-            <br />A lot of thoughtful engineering.
-          </p>
-          <p className={styles.bodyCopy}>
-            I build modern, intuitive web experiences with Vue, React, and
-            TypeScript. Turning complex ideas into something beautifully simple.
-          </p>
-          <div className={styles.actions}>
-            <a href="/v2/projects" className={styles.primaryButton}>
-              Explore my work
-            </a>
-          </div>
-        </div>
-        <HeroArtwork />
-        <div className={styles.heroBottom}>
-          <span>BUILT WITH INTENTION</span>
-          <span>
-            SCROLL TO DISCOVER <span aria-hidden="true">⌄</span>
-          </span>
-          <span>PORTFOLIO / V2</span>
-        </div>
-      </section>
+      <HeroLens detail={<HeroScene detail />}>
+        <HeroScene />
+      </HeroLens>
 
       <section
         className={styles.illustratedBanner}

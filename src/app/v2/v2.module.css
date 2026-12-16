@@ -131,13 +131,15 @@
   margin-top: 35px !important;
   color: var(--muted);
 }
-.hero h1 {
+.hero .heroTitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
   font-size: clamp(76px, 8.5vw, 132px);
   letter-spacing: -6px;
   line-height: 0.93;
   margin: 17px 0 25px;
 }
-.hero h1 em {
+.hero .heroTitle em {
   color: #ffffff;
 }
 .heroDescription {
@@ -198,10 +200,78 @@
 .heroArtLayer {
   position: absolute;
   inset: 0;
-  transform-style: preserve-3d;
-  transition: transform 240ms ease-out;
-  will-change: transform;
   pointer-events: none;
+}
+.heroArtLayer * {
+  pointer-events: none;
+}
+/* Give the canvas the first paint, with a static fallback if setup stalls. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .heroStage:not([data-pixels-ready]) .heroArtLayer {
+    animation: showStatueFallback 160ms 1.6s backwards;
+  }
+}
+@keyframes showStatueFallback {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, rgb(176 196 255 / 28%) 0.7px, transparent 1px) 0 0 / 6px 6px;
+  mask-image: radial-gradient(ellipse at 75% 45%, black 8%, transparent 72%);
+}
+.heroStage {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+.floatingLens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--diameter);
+  height: var(--diameter);
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+}
+.pixelRipple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: none;
+}
+.lensGlass {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  isolation: isolate;
+  background: radial-gradient(circle at 35% 30%, #2a3966, #111b39 82%);
+  box-shadow: 0 4px 20px rgb(4 8 30 / 28%);
+}
+.lensGlass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 1px 2px 2px rgb(223 241 255 / 72%),
+    inset -2px -1px 4px rgb(140 153 255 / 65%),
+    inset 0 0 12px rgb(141 182 255 / 24%);
+}
+.lensScene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+.lensDetail {
+  opacity: var(--marble-opacity, 1);
+  filter: grayscale(1) contrast(0.94);
 }
 .heroScrollLayer {
   position: absolute;
@@ -251,14 +321,28 @@
   letter-spacing: 4px;
   color: #ffffff;
 }
-.statue {
+.statue, .lensDetail {
   object-fit: contain;
   object-position: center;
-  z-index: 1;
   padding: 12px 0 35px;
-  opacity: 0.88;
+}
+.statue {
+  z-index: 1;
+  mask-image: radial-gradient(circle, black 0.85px, rgb(0 0 0 / 42%) 1.45px);
+  mask-size: 3px 3px;
+  opacity: calc(0.88 * var(--marble-opacity, 1));
   filter: grayscale(1) contrast(0.76) brightness(0.96)
     drop-shadow(0 0 28px rgba(42, 93, 255, 0.24));
+}
+.statuePixels {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--dust-opacity, 0);
 }
 .artCorner {
   position: absolute;
@@ -599,7 +683,7 @@
     padding-top: 35px;
     gap: 10px;
   }
-  .hero h1 {
+  .hero .heroTitle {
     font-size: 94px;
   }
   .heroCopy .eyebrow {
@@ -677,7 +761,7 @@
     margin-top: 29px !important;
     font-size: 16px;
   }
-  .hero h1 {
+  .hero .heroTitle {
     font-size: clamp(78px, 16vw, 112px);
     letter-spacing: -4px;
   }
