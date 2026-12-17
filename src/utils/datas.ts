@@ -252,7 +252,7 @@ const projects = [
   },
     {
     id: 11,
-    name: "Jenjang for University",
+    name: "University Dashboard By jenjang",
     desc: "Discover Your Potential, Shape Your Future.",
     image: university,
     web: "https://university.jenjang.com/",
