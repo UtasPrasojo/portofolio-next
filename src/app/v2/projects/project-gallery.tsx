@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import { motion, useReducedMotion } from "motion/react";
@@ -7,6 +8,7 @@ import styles from "../v2.module.css";
 import detail from "../pages.module.css";
 
 type Project = {
+  slug: string;
   name: string;
   desc: string;
   stack: string;
@@ -95,17 +97,7 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
       </div>
       <div className={detail.archiveGrid}>
         {filtered.map((project) => {
-          const web = validUrl(project.web);
           const repo = validUrl(project.repo);
-          const isRepository = web?.includes("github.com/");
-          const primaryLink = web ?? repo;
-          const primaryLabel = web
-            ? isRepository
-              ? "View repository"
-              : web.includes("drive.google.com")
-              ? "View project files"
-              : "Explore project"
-            : "View repository";
           return (
             <motion.article
               className={detail.projectCard}
@@ -134,17 +126,13 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
                 <p className={detail.projectText}>{project.desc}</p>
               </div>
               <div className={detail.projectLinks}>
-                {primaryLink && (
-                  <a
-                    className={detail.projectPrimaryLink}
-                    href={primaryLink}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {primaryLabel} <span aria-hidden="true">↗</span>
-                  </a>
-                )}
-                {repo && repo !== primaryLink && (
+                <Link
+                  className={detail.projectPrimaryLink}
+                  href={`/v2/projects/${project.slug}`}
+                >
+                  View project <span aria-hidden="true">↗</span>
+                </Link>
+                {repo && (
                   <a
                     className={detail.projectSourceLink}
                     href={repo}
